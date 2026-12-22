@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="12" alignment="CENTER"
+      fx:controller="ec.edu.esfot.cultura.controladores.LoginController"
+      style="-fx-background-color: #E9F5F4;">
+    <padding><Insets top="24" right="50" bottom="24" left="50"/></padding>
+    <Label text="AgendaCultural" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+    <Label text="Acceso al sistema"/>
+    <TextField fx:id="txtUsuario" promptText="Usuario"/>
+    <PasswordField fx:id="txtClave" promptText="Contraseña"/>
+    <Button text="Ingresar" onAction="#ingresar" defaultButton="true"
+            style="-fx-background-color: #0C747A; -fx-text-fill: white;"/>
+    <Label fx:id="lblMensaje" wrapText="true"/>
+</VBox>

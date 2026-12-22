@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="14"
+      fx:controller="ec.edu.esfot.cultura.controladores.EventosController">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+    <HBox spacing="12" alignment="CENTER_LEFT"
+          style="-fx-background-color: #E9F5F4; -fx-padding: 12;">
+        <Label text="Agenda de eventos culturales"
+               style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblUsuario"/>
+        <Button text="Cerrar sesión" onAction="#salir"/>
+    </HBox>
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS" prefHeight="225">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTitulo" text="Título" prefWidth="226"/>
+            <TableColumn fx:id="colLugar" text="Lugar" prefWidth="225"/>
+            <TableColumn fx:id="colAforo" text="Aforo" prefWidth="100"/>
+            <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="135"/>
+        </columns>
+    </TableView>
+    <GridPane hgap="12" vgap="10">
+        <Label text="Título" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTitulo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Lugar" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtLugar" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+        <Label text="Aforo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAforo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Categoría" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="cmbCategoria" GridPane.rowIndex="1"
+                  GridPane.columnIndex="3" prefWidth="180"/>
+    </GridPane>
+    <HBox spacing="8">
+        <Button text="Agregar" onAction="#insertar"
+                style="-fx-background-color: #0C747A; -fx-text-fill: white;"/>
+        <Button text="Modificar" onAction="#actualizar"/>
+        <Button text="Eliminar" onAction="#eliminar"/>
+        <Button text="Limpiar" onAction="#limpiar"/>
+        <Button text="Recargar" onAction="#recargar"/>
+    </HBox>
+    <Label fx:id="lblMensaje" wrapText="true"/>
+</VBox>
